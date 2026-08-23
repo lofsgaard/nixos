@@ -16,6 +16,7 @@
       claude-code
       gh
       spotify
+      discord
     ];
   };
 }

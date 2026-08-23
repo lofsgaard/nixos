@@ -1,6 +1,9 @@
 {inputs, ...}: {
   flake.nixosModules.desktop = {pkgs, ...}: {
-    imports = [inputs.noctalia.nixosModules.default];
+    imports = [
+      inputs.noctalia.nixosModules.default
+      inputs.noctalia-greeter.nixosModules.default
+    ];
 
     programs.hyprland = {
       enable = true;
@@ -12,9 +15,12 @@
     programs.noctalia.systemd.enable = true;
     programs.noctalia.recommendedServices.enable = true;
 
-    services.greetd = {
+    programs.noctalia-greeter = {
       enable = true;
-      settings.default_session.command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --cmd Hyprland";
+      settings = {
+        appearance.scheme = "Synced";
+        keyboard.layout = "no";
+      };
     };
 
     services.gnome.gnome-keyring.enable = true;
@@ -23,8 +29,14 @@
     environment.systemPackages = with pkgs; [
       ghostty
       kdePackages.dolphin
+      bibata-cursors
     ];
 
+    environment.sessionVariables = {
+      XCURSOR_THEME = "Bibata-Modern-Ice";
+    };
+
     console.keyMap = "no";
+    services.xserver.xkb.layout = "no";
   };
 }
