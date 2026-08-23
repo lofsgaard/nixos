@@ -6,6 +6,7 @@
       isNormalUser = true;
       description = "fjs";
       extraGroups = ["networkmanager" "wheel"];
+      shell = pkgs.zsh;
       packages = with pkgs; [];
     };
 

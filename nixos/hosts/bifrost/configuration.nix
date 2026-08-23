@@ -15,6 +15,7 @@
       self.nixosModules.firefox
       self.nixosModules.coolercontrol
       self.nixosModules.steam
+      self.nixosModules.zsh
       ./hardware-configuration.nix
     ];
 
