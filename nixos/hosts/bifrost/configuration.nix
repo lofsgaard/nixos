@@ -9,8 +9,8 @@
       self.nixosModules.base
       self.nixosModules.nixSettings
       self.nixosModules.desktop
+      self.nixosModules.nvidia
       self.nixosModules.pipewire
-      self.nixosModules.printing
       self.nixosModules.firefox
       self.nixosModules.coolercontrol
       ./hardware-configuration.nix

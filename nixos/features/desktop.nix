@@ -1,13 +1,26 @@
-{...}: {
-  flake.nixosModules.desktop = {...}: {
-    services.xserver.enable = true;
-    services.displayManager.gdm.enable = true;
-    services.desktopManager.gnome.enable = true;
+{inputs, ...}: {
+  flake.nixosModules.desktop = {pkgs, ...}: {
+    imports = [inputs.noctalia.nixosModules.default];
 
-    services.xserver.xkb = {
-      layout = "no";
-      variant = "";
+    programs.hyprland.enable = true;
+
+    programs.noctalia.enable = true;
+    programs.noctalia.systemd.enable = true;
+    programs.noctalia.recommendedServices.enable = true;
+
+    services.greetd = {
+      enable = true;
+      settings.default_session.command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --cmd Hyprland";
     };
+
+    services.gnome.gnome-keyring.enable = true;
+    security.pam.services.greetd.enableGnomeKeyring = true;
+
+    environment.systemPackages = with pkgs; [
+      ghostty
+      kdePackages.dolphin
+    ];
+
     console.keyMap = "no";
   };
 }

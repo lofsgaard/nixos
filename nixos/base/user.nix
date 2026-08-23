@@ -13,6 +13,8 @@
       vim
       vscode
       claude-code
+      gh
+      spotify
     ];
   };
 }
