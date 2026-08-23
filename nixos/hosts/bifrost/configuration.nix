@@ -1,10 +1,10 @@
 {inputs, self, ...}: {
-  flake.nixosConfigurations.nixos = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.bifrost = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
-    modules = [self.nixosModules.hostNixos];
+    modules = [self.nixosModules.hostBifrost];
   };
 
-  flake.nixosModules.hostNixos = {config, pkgs, ...}: {
+  flake.nixosModules.hostBifrost = {config, pkgs, ...}: {
     imports = [
       self.nixosModules.base
       self.nixosModules.nixSettings
@@ -26,7 +26,7 @@
     boot.initrd.luks.devices."luks-c4001583-6b5c-4d75-8bac-ab9c74b38a29".device =
       "/dev/disk/by-uuid/c4001583-6b5c-4d75-8bac-ab9c74b38a29";
 
-    networking.hostName = "nixos";
+    networking.hostName = "bifrost";
     networking.networkmanager.enable = true;
 
     time.timeZone = "Europe/Oslo";
