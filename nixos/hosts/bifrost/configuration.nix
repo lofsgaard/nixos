@@ -8,11 +8,13 @@
     imports = [
       self.nixosModules.base
       self.nixosModules.nixSettings
+      self.nixosModules.unstable
       self.nixosModules.desktop
       self.nixosModules.nvidia
       self.nixosModules.pipewire
       self.nixosModules.firefox
       self.nixosModules.coolercontrol
+      self.nixosModules.steam
       ./hardware-configuration.nix
     ];
 
