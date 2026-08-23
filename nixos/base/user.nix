@@ -1,0 +1,18 @@
+{...}: {
+  flake.nixosModules.base = {pkgs, ...}: {
+    nixpkgs.config.allowUnfree = true;
+
+    users.users."fjs" = {
+      isNormalUser = true;
+      description = "fjs";
+      extraGroups = ["networkmanager" "wheel"];
+      packages = with pkgs; [];
+    };
+
+    environment.systemPackages = with pkgs; [
+      vim
+      vscode
+      claude-code
+    ];
+  };
+}

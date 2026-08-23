@@ -1,0 +1,42 @@
+{inputs, self, ...}: {
+  flake.nixosConfigurations.nixos = inputs.nixpkgs.lib.nixosSystem {
+    system = "x86_64-linux";
+    modules = [self.nixosModules.hostNixos];
+  };
+
+  flake.nixosModules.hostNixos = {config, pkgs, ...}: {
+    imports = [
+      self.nixosModules.base
+      self.nixosModules.nixSettings
+      self.nixosModules.desktop
+      self.nixosModules.pipewire
+      self.nixosModules.printing
+      self.nixosModules.firefox
+      self.nixosModules.coolercontrol
+      ./hardware-configuration.nix
+    ];
+
+    boot.loader.systemd-boot.enable = true;
+    boot.loader.efi.canTouchEfiVariables = true;
+
+    boot.kernelPackages = pkgs.linuxKernel.packages.linux_7_1;
+    boot.extraModulePackages = with config.boot.kernelPackages; [nct6687d];
+    boot.kernelModules = ["nct6687"];
+
+    boot.initrd.luks.devices."luks-c4001583-6b5c-4d75-8bac-ab9c74b38a29".device =
+      "/dev/disk/by-uuid/c4001583-6b5c-4d75-8bac-ab9c74b38a29";
+
+    networking.hostName = "nixos";
+    networking.networkmanager.enable = true;
+
+    time.timeZone = "Europe/Oslo";
+    i18n.defaultLocale = "en_US.UTF-8";
+
+    environment.systemPackages = [
+      config.boot.kernelPackages.nct6687d
+      self.packages.${pkgs.stdenv.hostPlatform.system}.git
+    ];
+
+    system.stateVersion = "26.05";
+  };
+}
