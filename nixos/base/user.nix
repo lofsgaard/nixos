@@ -21,6 +21,10 @@
       vlc
       zip
       unzip
+      protonplus
+      faugus-launcher
+      bolt-launcher
+      btop
     ];
   };
 }
