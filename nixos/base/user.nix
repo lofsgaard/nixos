@@ -17,6 +17,10 @@
       gh
       spotify
       discord
+      unstable.devenv
+      vlc
+      zip
+      unzip
     ];
   };
 }
