@@ -17,14 +17,13 @@
       self.nixosModules.coolercontrol
       self.nixosModules.steam
       self.nixosModules.zsh
-      self.nixosModules.openlogi
       ./hardware-configuration.nix
     ];
 
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = true;
 
-    boot.kernelPackages = pkgs.linuxKernel.packages.linux_7_1;
+    boot.kernelPackages = pkgs.linuxPackages;
     boot.extraModulePackages = with config.boot.kernelPackages; [nct6687d];
     boot.kernelModules = ["nct6687"];
 

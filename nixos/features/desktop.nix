@@ -9,6 +9,8 @@
       enable = true;
       package = pkgs.unstable.hyprland;
       portalPackage = pkgs.unstable.xdg-desktop-portal-hyprland;
+      withUWSM = true;
+      xwayland.enable = true;
     };
 
     programs.noctalia.enable = true;
@@ -38,5 +40,11 @@
 
     console.keyMap = "no";
     services.xserver.xkb.layout = "no";
+
+    xdg.portal = {
+      enable = true;
+    };
+
+    environment.sessionVariables.NIXOS_OZONE_WL = "1";
   };
 }
