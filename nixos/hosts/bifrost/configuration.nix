@@ -17,6 +17,7 @@
       self.nixosModules.coolercontrol
       self.nixosModules.steam
       self.nixosModules.zsh
+      self.nixosModules.nvf
       ./hardware-configuration.nix
     ];
 
