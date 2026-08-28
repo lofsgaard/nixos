@@ -25,6 +25,11 @@
       faugus-launcher
       bolt-launcher
       btop
+      fastfetch
+      obsidian
+      grim
+      slurp
+      swappy
     ];
   };
 }

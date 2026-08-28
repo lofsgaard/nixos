@@ -18,6 +18,7 @@
       self.nixosModules.steam
       self.nixosModules.zsh
       self.nixosModules.nvf
+      self.nixosModules.qtTheme
       ./hardware-configuration.nix
     ];
 
