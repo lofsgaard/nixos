@@ -16,10 +16,7 @@
       url = "github:notashelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    hyprqt6engine = {
-      url = "github:hyprwm/hyprqt6engine";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
+    hyprqt6engine.url = "github:hyprwm/hyprqt6engine";
   };
 
   outputs = inputs @ {flake-parts, ...}:

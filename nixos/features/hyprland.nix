@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.nixosModules.desktop = {pkgs, ...}: {
+  flake.nixosModules.hyprland = {pkgs, ...}: {
     imports = [
       inputs.noctalia.nixosModules.default
       inputs.noctalia-greeter.nixosModules.default
@@ -30,7 +30,6 @@
 
     environment.systemPackages = with pkgs; [
       ghostty
-      kdePackages.dolphin
       bibata-cursors
     ];
 

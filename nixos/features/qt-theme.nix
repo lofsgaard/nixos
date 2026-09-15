@@ -23,6 +23,7 @@
     ];
 
     environment.sessionVariables.QT_QPA_PLATFORMTHEME = "hyprqt6engine";
+    environment.sessionVariables.QT_STYLE_OVERRIDE = "kvantum-dark";
 
     environment.sessionVariables.QT_PLUGIN_PATH = lib.concatStringsSep ":" [
       "${hyprqt6engine}/lib/qt-6"
@@ -33,6 +34,8 @@
       theme {
           color_scheme = ${catppuccinKde}/share/color-schemes/CatppuccinMochaMauve.colors
           style = kvantum-dark
+          font = Inter
+          font_size = 10
       }
     '';
 

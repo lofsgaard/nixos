@@ -9,7 +9,7 @@
       self.nixosModules.base
       self.nixosModules.nixSettings
       self.nixosModules.unstable
-      self.nixosModules.desktop
+      self.nixosModules.hyprland
       self.nixosModules.fonts
       self.nixosModules.nvidia
       self.nixosModules.pipewire

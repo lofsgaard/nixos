@@ -30,6 +30,10 @@
       grim
       slurp
       swappy
+      kdePackages.dolphin
+      kdePackages.kcalc
+      imv
+      wowup-cf
     ];
   };
 }
